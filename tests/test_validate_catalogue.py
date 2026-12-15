@@ -12,7 +12,31 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import validate_catalogue as vc  # noqa: E402
 
-REAL = json.loads((ROOT / "catalogue.json").read_text())["plugins"][0]
+# A frozen, known-good entry (OpenBot 2.1.0). Tests must not depend on the live
+# catalogue.json, or every version bump in a catalogue PR breaks them.
+REAL = {
+    "id": "openhop.openbot",
+    "name": "OpenBot",
+    "description": "Standalone MeshCore command bot: !path, !seen, !wx and your own commands, scoped by channel and region, with optional CoreScope map links and !mpath.",
+    "repository": "zfouts/openhop-openbot-plugin",
+    "category": "automation",
+    "logo": "https://raw.githubusercontent.com/zfouts/openhop-openbot-plugin/main/assets/icon.png",
+    "distribution": "openhop-openbot-plugin",
+    "source_revision": "52e775488b6be2a0d634a023d65baa3045a1d85c",
+    "version": "2.1.0",
+    "wheel_url": "https://github.com/zfouts/openhop-openbot-plugin/releases/download/v2.1.0/openhop_openbot_plugin-2.1.0-py3-none-any.whl",
+    "sha256": "c5718b580c2d0de8179d09c79413ccdffb581a08a533083394ede273dca72438",
+    "min_repeater_version": "1.1.4",
+    "homepage": "https://github.com/zfouts/openhop-openbot-plugin",
+    "tags": [
+        "bot",
+        "commands",
+        "path",
+        "weather",
+        "meshcore",
+        "companion"
+    ]
+}
 
 
 def entry(**kw):
