@@ -2,17 +2,23 @@ name: catalogue-gate
 
 # The merge gate for catalogue.json. Require both jobs in branch protection.
 #
-# pull_request_target runs this file, the validator and everything else it
-# executes from the BASE branch, so a PR cannot edit its own check. The PR is
-# only ever read as data: its catalogue.json is extracted with git cat-file and
-# its changed paths are listed with git diff. PR code is never checked out,
+# Runs on pull_request. (pull_request_target would run this file from the base
+# branch, but GitHub blocks that trigger on public repos by default, and the owner
+# chose not to enable it.) The jobs still check out the BASE commit's validator
+# and read the PR only as data: its catalogue.json is extracted with git cat-file
+# and its changed paths are listed with git diff. PR code is never checked out,
 # imported or run. The token is read-only and no secrets are used.
+#
+# Accepted limit: on pull_request, the workflow file itself comes from the PR, so
+# a PR that edits this file can change its own check. Code-owner review of every
+# PR (CODEOWNERS + branch protection) is the backstop; the catalogue-only job
+# flags any PR that touches catalogue.json together with other files.
 #
 # Rules for editing this file: keep `permissions: contents: read`; never check
 # out the PR head; pass every ${{ }} value into run: through env:.
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
@@ -24,9 +30,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Check out the base branch (trusted validator)
+      - name: Check out the base commit (the validator the PR is checked against)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -60,9 +67,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check out the base branch
+      - name: Check out the base commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event.pull_request.base.sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: A PR that changes catalogue.json changes nothing else
