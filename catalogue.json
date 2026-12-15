@@ -2,6 +2,44 @@
   "schema": 2,
   "plugins": [
     {
+      "id": "channelarchive",
+      "name": "Channel Archive",
+      "description": "Keeps a searchable archive of the public hashtag channels you opt in, readable only by this repeater's admins. Receive-only: it never transmits.",
+      "repository": "zfouts/openhop-channelarchive-plugin",
+      "category": "utility",
+      "logo": "https://raw.githubusercontent.com/zfouts/openhop-channelarchive-plugin/main/ui/icon.png",
+      "distribution": "openhop-channelarchive-plugin",
+      "source_revision": "763db02858678c15a41340618b4c75e0e3c8934d",
+      "version": "1.0.0",
+      "wheel_url": "https://github.com/zfouts/openhop-channelarchive-plugin/releases/download/v1.0.0/openhop_channelarchive_plugin-1.0.0-py3-none-any.whl",
+      "sha256": "d3de6bd17dce14435d41814c2149681c460d03dbd26a15db5f468a9e17d7b986",
+      "min_repeater_version": "1.1.4",
+      "homepage": "https://github.com/zfouts/openhop-channelarchive-plugin",
+      "tags": [
+        "example",
+        "starter"
+      ]
+    },
+    {
+      "id": "meshbridge",
+      "name": "Mesh Bridge",
+      "description": "Relays opted-in hashtag-channel messages and mesh events (new nodes, silent repeaters, hop-hash collisions) to Discord, Slack or webhooks, and publishes repeater sensors to Home Assistant over MQTT. Receive-only.",
+      "repository": "zfouts/openhop-meshbridge-plugin",
+      "category": "utility",
+      "logo": "https://raw.githubusercontent.com/zfouts/openhop-meshbridge-plugin/main/ui/icon.png",
+      "distribution": "openhop-meshbridge-plugin",
+      "source_revision": "00a7858a672bfecb3b8846988f3dacdd547ab97d",
+      "version": "1.0.0",
+      "wheel_url": "https://github.com/zfouts/openhop-meshbridge-plugin/releases/download/v1.0.0/openhop_meshbridge_plugin-1.0.0-py3-none-any.whl",
+      "sha256": "c63d85cc4d2ad559e1f078e5c8c962d5e6af36da1ad2069176f5e45dc4c44edd",
+      "min_repeater_version": "1.1.4",
+      "homepage": "https://github.com/zfouts/openhop-meshbridge-plugin",
+      "tags": [
+        "example",
+        "starter"
+      ]
+    },
+    {
       "id": "opencatalog",
       "name": "openCatalog",
       "description": "Browse a GitHub-hosted plugin catalogue and install, update, enable or remove plugins from one page.",
