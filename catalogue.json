@@ -40,6 +40,29 @@
       ]
     },
     {
+      "id": "meshlens",
+      "name": "Mesh Lens",
+      "description": "Receive-only mesh observatory: new nodes, census history, hop-hash collisions, a node map, public channel activity and regions, from what your repeater has heard.",
+      "repository": "zfouts/openhop-meshlens-plugin",
+      "category": "monitoring",
+      "logo": "https://raw.githubusercontent.com/zfouts/openhop-meshlens-plugin/main/ui/icon.png",
+      "distribution": "openhop-meshlens-plugin",
+      "source_revision": "408f8dab2695e0dab0f5ea6e8aad044e78b9db66",
+      "version": "1.0.0",
+      "wheel_url": "https://github.com/zfouts/openhop-meshlens-plugin/releases/download/v1.0.0/openhop_meshlens_plugin-1.0.0-py3-none-any.whl",
+      "sha256": "6fb7fb3c72849ff30dd16e401d1214902d2cc3b65736f9e4bf62dbb8a60b41bc",
+      "min_repeater_version": "1.1.4",
+      "homepage": "https://github.com/zfouts/openhop-meshlens-plugin",
+      "tags": [
+        "observatory",
+        "channels",
+        "regions",
+        "map",
+        "census",
+        "receive-only"
+      ]
+    },
+    {
       "id": "opencatalog",
       "name": "openCatalog",
       "description": "Browse a GitHub-hosted plugin catalogue and install, update, enable or remove plugins from one page.",
