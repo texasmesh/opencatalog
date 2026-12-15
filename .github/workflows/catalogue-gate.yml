@@ -1,0 +1,89 @@
+name: catalogue-gate
+
+# The merge gate for catalogue.json. Require both jobs in branch protection.
+#
+# pull_request_target runs this file, the validator and everything else it
+# executes from the BASE branch, so a PR cannot edit its own check. The PR is
+# only ever read as data: its catalogue.json is extracted with git cat-file and
+# its changed paths are listed with git diff. PR code is never checked out,
+# imported or run. The token is read-only and no secrets are used.
+#
+# Rules for editing this file: keep `permissions: contents: read`; never check
+# out the PR head; pass every ${{ }} value into run: through env:.
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: "catalogue-gate: validate"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the base branch (trusted validator)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Extract the PR's catalogue.json (data only)
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin "+refs/pull/${PR_NUMBER}/head:refs/remotes/pr/head"
+          # The head may have moved since this event; check the exact commit
+          # this run reports on.
+          if ! git cat-file -e "${HEAD_SHA}^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "${HEAD_SHA}"
+          fi
+          if ! git cat-file blob "${HEAD_SHA}:catalogue.json" > "${RUNNER_TEMP}/pr-catalogue.json"; then
+            echo "::error::catalogue.json is missing from the pull request head ${HEAD_SHA}"
+            exit 1
+          fi
+      - name: Validate the PR's catalogue.json
+        run: python scripts/validate_catalogue.py --catalogue "${RUNNER_TEMP}/pr-catalogue.json"
+      - name: Verify wheels of new or changed entries
+        run: >-
+          python scripts/validate_catalogue.py
+          --catalogue "${RUNNER_TEMP}/pr-catalogue.json"
+          --check-wheels --baseline catalogue.json
+
+  catalogue-only:
+    name: "catalogue-gate: catalogue-only"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the base branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: A PR that changes catalogue.json changes nothing else
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "+refs/pull/${PR_NUMBER}/head:refs/remotes/pr/head"
+          if ! git cat-file -e "${HEAD_SHA}^{commit}" 2>/dev/null; then
+            git fetch --no-tags origin "${HEAD_SHA}"
+          fi
+          # Three dots: what the PR changes since it branched from the base.
+          changed=$(git diff --name-only --no-renames "HEAD...${HEAD_SHA}")
+          echo "Changed paths:"
+          printf '%s\n' "${changed}"
+          others=$(grep -vxF 'catalogue.json' <<< "${changed}" || true)
+          if grep -qxF 'catalogue.json' <<< "${changed}" && [ -n "${others}" ]; then
+            echo "::error::This PR changes catalogue.json and other files. Listing or updating a plugin must change catalogue.json only; send changes to the tooling, workflows or docs as a separate PR."
+            echo "Other changed paths:"
+            printf '%s\n' "${others}"
+            exit 1
+          fi
+          echo "OK"
