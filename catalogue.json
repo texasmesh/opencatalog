@@ -2,6 +2,26 @@
   "schema": 2,
   "plugins": [
     {
+      "id": "opencatalog",
+      "name": "openCatalog",
+      "description": "Browse a GitHub-hosted plugin catalogue and install, update, enable or remove plugins from one page.",
+      "repository": "zfouts/openhop-opencatalog-plugin",
+      "category": "management",
+      "logo": "https://raw.githubusercontent.com/zfouts/openhop-opencatalog-plugin/main/ui/icon.png",
+      "distribution": "openhop-opencatalog-plugin",
+      "source_revision": "4a22dbb1c0d6f82433bed6d96ccd94a7e40be75f",
+      "version": "1.0.0",
+      "wheel_url": "https://github.com/zfouts/openhop-opencatalog-plugin/releases/download/v1.0.0/openhop_opencatalog_plugin-1.0.0-py3-none-any.whl",
+      "sha256": "03d16acb0646592b962afaf816e28a947654dd96d3b742c63664db16d6187e45",
+      "min_repeater_version": "1.1.4",
+      "homepage": "https://github.com/zfouts/openhop-opencatalog-plugin",
+      "tags": [
+        "plugins",
+        "catalogue",
+        "installer"
+      ]
+    },
+    {
       "id": "openhop.openbot",
       "name": "OpenBot",
       "description": "Standalone MeshCore command bot: !path, !seen, !wx and your own commands, scoped by channel and region, with optional CoreScope map links and !mpath.",
