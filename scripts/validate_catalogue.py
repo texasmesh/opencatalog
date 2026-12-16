@@ -27,6 +27,10 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 OWN_ID = "opencatalog"
 OWN_REPOSITORY = "zfouts/openhop-opencatalog-plugin"
+# The plugin repos are moving to github.com/texasmesh. openCatalog 1.2.1+ accepts its own entry
+# from either; older openCatalogs only from zfouts/, so the catalogue keeps zfouts/ (GitHub
+# redirects it) until those have updated. The zfouts/ name is retired in a later release.
+OWN_REPOSITORIES = (OWN_REPOSITORY, "texasmesh/openhop-opencatalog-plugin")
 MAX_CATALOGUE_BYTES = 4 * 1024 * 1024  # the plugin's fetch cap
 MAX_WHEEL_BYTES = 100 * 1024 * 1024
 MAX_MEMBERS = 10_000
@@ -150,8 +154,9 @@ def _entry_errors(entry: object) -> list[str]:
         err = _wheel_url_error(entry["wheel_url"], entry["repository"], entry["version"])
         if err:
             errs.append(err)
-    if entry.get("id") == OWN_ID and entry.get("repository") != OWN_REPOSITORY:
-        errs.append(f"the {OWN_ID!r} entry must have repository {OWN_REPOSITORY!r}")
+    if entry.get("id") == OWN_ID and entry.get("repository") not in OWN_REPOSITORIES:
+        errs.append(f"the {OWN_ID!r} entry must have repository "
+                    + " or ".join(repr(r) for r in OWN_REPOSITORIES))
     return errs
 
 

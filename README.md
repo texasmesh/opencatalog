@@ -49,7 +49,7 @@ https://github.com/<owner>/<repo>/releases/download/<tag>/<file>.whl
 
 No query string, fragment, `%`-escape or whitespace. `<tag>` matches `[A-Za-z0-9][A-Za-z0-9._+-]*`. The file name matches `[A-Za-z0-9_.+-]+.whl` and contains `-<version>-`. The wheel must contain exactly one `<name>.data/data/share/openhop/plugins/<id>/openhop-plugin.json`, with the same `id` and `version` as the entry. Every entry is pinned to a specific `version`, `wheel_url` and `sha256`; there is no "latest".
 
-The entry with id `opencatalog` must have repository `zfouts/openhop-opencatalog-plugin`.
+The entry with id `opencatalog` must have repository `zfouts/openhop-opencatalog-plugin` or `texasmesh/openhop-opencatalog-plugin` (the repos are moving to texasmesh; openCatalog 1.2.1 and later accept either, older versions only `zfouts/`, so this catalogue keeps `zfouts/` until they have updated).
 
 ## Updating a plugin
 
