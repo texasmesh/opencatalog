@@ -427,3 +427,13 @@ def test_main_baseline_checks_only_changed(tmp_path, monkeypatch):
 def test_main_baseline_and_changed_since_exclusive(tmp_path):
     with pytest.raises(SystemExit):
         vc.main(["--check-wheels", "--baseline", "a", "--changed-since", "origin/main"])
+
+
+def test_own_entry_may_come_from_texasmesh():
+    for repo in vc.OWN_REPOSITORIES:
+        good = entry(id="opencatalog", repository=repo,
+                     wheel_url=f"https://github.com/{repo}/releases/download/v1/o-2.1.0-py3-none-any.whl")
+        assert not [e for e in vc._entry_errors(good) if "must have repository" in e]
+    bad = entry(id="opencatalog", repository="evil/openhop-opencatalog-plugin",
+                wheel_url="https://github.com/evil/openhop-opencatalog-plugin/releases/download/v1/o-2.1.0-py3-none-any.whl")
+    assert [e for e in vc._entry_errors(bad) if "must have repository" in e]
