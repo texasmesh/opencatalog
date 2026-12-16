@@ -5,7 +5,7 @@ The plugin list behind **openCatalog**, an openHop Repeater plugin that browses,
 `catalogue.json` on `main` is the list. openCatalog fetches it from:
 
 ```
-https://raw.githubusercontent.com/zfouts/opencatalog/main/catalogue.json
+https://raw.githubusercontent.com/texasmesh/opencatalog/main/catalogue.json
 ```
 
 The format is **schema 2**, the same as openHop's official
