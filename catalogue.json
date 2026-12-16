@@ -2,6 +2,27 @@
   "schema": 2,
   "plugins": [
     {
+      "id": "advisor",
+      "name": "Advisor",
+      "description": "Reviews a MeshCore repeater you operate over the mesh and suggests settings to change. Advice only; never sees your password or changes the repeater.",
+      "repository": "zfouts/openhop-advisor-plugin",
+      "category": "monitoring",
+      "logo": "https://raw.githubusercontent.com/zfouts/openhop-advisor-plugin/main/ui/icon.png",
+      "distribution": "openhop-advisor-plugin",
+      "source_revision": "73f0094c0e78c3e5389854424c7571978d6820e9",
+      "version": "1.0.0",
+      "wheel_url": "https://github.com/zfouts/openhop-advisor-plugin/releases/download/v1.0.0/openhop_advisor_plugin-1.0.0-py3-none-any.whl",
+      "sha256": "dc66f574f0b61e01e9c1af9fd7a6695880e08bd1e8bf40c106e31a40365f0d68",
+      "min_repeater_version": "1.1.4",
+      "homepage": "https://github.com/zfouts/openhop-advisor-plugin",
+      "tags": [
+        "meshcore",
+        "repeater",
+        "diagnostics",
+        "tuning"
+      ]
+    },
+    {
       "id": "channelarchive",
       "name": "Channel Archive",
       "description": "Keeps a searchable archive of the hashtag channels and Public channel you opt in, readable only by this repeater's admins. Receive-only: it never transmits.",
