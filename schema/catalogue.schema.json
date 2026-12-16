@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/zfouts/opencatalog/main/schema/catalogue.schema.json",
+  "$id": "https://raw.githubusercontent.com/texasmesh/opencatalog/main/schema/catalogue.schema.json",
   "title": "openCatalog plugin catalogue (schema 2)",
   "type": "object",
   "additionalProperties": false,
