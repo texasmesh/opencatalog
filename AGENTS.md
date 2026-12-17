@@ -28,7 +28,8 @@ applies to tooling changes.
 
    ```sh
    gh release view vX.Y.Z -R <owner>/<repo> --json assets --jq '.assets[].name'
-   gh release download vX.Y.Z -R <owner>/<repo> -p catalogue-entry.json -O /tmp/entry.json
+   gh release download vX.Y.Z -R <owner>/<repo> -p catalogue-entry.json \
+     -O /tmp/entry.json --clobber || exit 1   # stop if the download fails
    ```
 
 2. Replace that plugin's entry with the release's `catalogue-entry.json`,
