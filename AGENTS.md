@@ -41,8 +41,8 @@ applies to tooling changes.
    python3 - <<'PY'
    import json
    path = "catalogue.json"
-   doc = json.load(open(path))
-   new = json.load(open("/tmp/entry.json"))
+   doc = json.load(open(path, encoding="utf-8"))
+   new = json.load(open("/tmp/entry.json", encoding="utf-8"))
    for i, old in enumerate(doc["plugins"]):
        if old["id"] == new["id"]:
            # Release-specific fields must come from this release, never the old entry.
@@ -55,7 +55,7 @@ applies to tooling changes.
            break
    else:
        raise SystemExit("no entry with id " + new["id"])
-   open(path, "w").write(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+   open(path, "w", encoding="utf-8").write(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
    PY
    ```
 
