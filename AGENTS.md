@@ -44,6 +44,11 @@ applies to tooling changes.
    new = json.load(open("/tmp/entry.json"))
    for i, old in enumerate(doc["plugins"]):
        if old["id"] == new["id"]:
+           # Release-specific fields must come from this release, never the old entry.
+           missing = [k for k in ("version", "wheel_url", "sha256", "source_revision")
+                      if k in old and k not in new]
+           if missing:
+               raise SystemExit("release entry lacks " + ", ".join(missing) + ": stop and ask")
            doc["plugins"][i] = {k: new.get(k, old[k]) for k in old} | {
                k: v for k, v in new.items() if k not in old}
            break
