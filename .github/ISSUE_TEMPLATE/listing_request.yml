@@ -1,0 +1,48 @@
+name: List or update a plugin
+description: Ask for a plugin to be added to the catalogue, or updated to a new release.
+title: "Listing: "
+labels: ["listing"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can also open the pull request yourself: see "Listing a plugin" in the README.
+        Listing is the maintainer's decision; it is not an endorsement or a security audit.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request
+      options:
+        - Add a new plugin
+        - Update a listed plugin to a new release
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: Plugin repository
+      placeholder: "owner/repo"
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: Release
+      description: The GitHub Release with the wheel and its catalogue-entry.json.
+      placeholder: "https://github.com/owner/repo/releases/tag/v1.2.3"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What the plugin does
+      description: For a new plugin. What it does on the repeater, whether it transmits on the mesh, and what data leaves the repeater.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you ask
+      options:
+        - label: The release has a wheel, its .sha256 and a catalogue-entry.json
+          required: true
+        - label: The wheel's openhop-plugin.json id and version match the release
+          required: true

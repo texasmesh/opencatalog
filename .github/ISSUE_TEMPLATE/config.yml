@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem with a listed plugin
+    url: https://github.com/texasmesh/opencatalog/security/advisories/new
+    about: A listed plugin is malicious, or its catalogue entry installs the wrong thing. Report it privately.
+  - name: Problem with openCatalog itself (the plugin)
+    url: https://github.com/texasmesh/openhop-opencatalog-plugin/issues/new/choose
+    about: Install, update or display problems in openCatalog belong in its own repository.
+  - name: Contributing guide
+    url: https://github.com/texasmesh/.github/blob/main/CONTRIBUTING.md
+    about: How to contribute, by hand or with AI.

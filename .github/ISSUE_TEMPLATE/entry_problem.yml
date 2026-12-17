@@ -1,0 +1,41 @@
+name: Problem with a catalogue entry
+description: A listed plugin won't install, shows the wrong details, or should be removed.
+title: "Entry: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If the plugin is malicious or installs something other than it should, don't open a public issue:
+        report it privately from this repository's Security tab.
+  - type: input
+    id: plugin_id
+    attributes:
+      label: Plugin id
+      placeholder: "meshlens"
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: Problem
+      options:
+        - It fails to install or update
+        - Its details are wrong (name, description, links, logo)
+        - It should be removed
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: opencatalog_version
+    attributes:
+      label: openCatalog version
+      description: Leave blank if it isn't about installing.
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you saw, and any error from openCatalog (as text, not a screenshot).
+      render: text
+    validations:
+      required: true
