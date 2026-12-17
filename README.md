@@ -99,6 +99,10 @@ Then, in openCatalog's **Settings**, set **Catalogue repository** to `owner/repo
 
 If your catalogue lists openCatalog, the entry with id `opencatalog` must keep repository `zfouts/openhop-opencatalog-plugin`. openCatalog enforces this and drops any other. For the full steps, see [docs/SETUP.md](https://github.com/zfouts/openhop-opencatalog-plugin/blob/main/docs/SETUP.md#run-your-own-catalogue).
 
+## Support
+
+If this catalogue is useful to you, you can [buy me a coffee](https://buymeacoffee.com/zfouts).
+
 ## License
 
 MIT, see `LICENSE`.
